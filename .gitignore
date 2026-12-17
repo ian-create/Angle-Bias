@@ -1,0 +1,6 @@
+# the data is downloaded by data.py and must not be committed
+data/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+angle_bias_tables.zip
