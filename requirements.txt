@@ -1,0 +1,14 @@
+# Python 3.11+ (tested on 3.13)
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==22.0.0
+polars==1.37.1
+scipy==1.16.3
+scikit-learn==1.8.0
+matplotlib==3.10.8
+mplsoccer==1.8.1
+plotly==7.2.0
+streamlit==1.68.0
+requests==2.32.5
+kloppy==3.19.1
+unravelsports==1.2.1
