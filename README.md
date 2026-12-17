@@ -6,7 +6,7 @@
 
 Video: <YouTube link, max 3 minutes>
 
-Live app: <Streamlit link>
+Live app: https://angle-bias-az7t7igacehwt4x6yki6xa.streamlit.app/
 
 ## ✏️ Why angle bias
 - Scouts and analysts look at where a player passes on the pitch, rarely at the angle relative to their own body or run.
