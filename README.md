@@ -59,8 +59,13 @@ streamlit run app.py     # the app
 python figures.py        # the figures and numbers in this README (add --consistency for Table 1's r values)
 ```
 
-Shortcut (optional): skip `python data.py`. The app and `figures.py` then download the same tables, already built by
-`data.py` from the open data (3 MB, from this repo's GitHub release).
+Faster shortcut: don't have to redownload all the data.
+
+```
+pip install -r requirements.txt
+streamlit run app.py     # skips data.py: downloads the same tables, already built by data.py (3 MB, this repo's GitHub release)
+python figures.py
+```
 
 - `data.py`: downloads the open data and builds the tables in `./data`
 - `analysis.py`: all the methods (angles, hip facing, similar-pass matching, bias score, tests)
