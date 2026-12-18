@@ -6,7 +6,7 @@ Live app: https://angle-bias-az7t7igacehwt4x6yki6xa.streamlit.app/
 ## Introduction
 Angle bias is a term often used in video scouting. However, it's almost always used as either a general descriptor or just to describe ambipedalness. In this project I hope to use data to quantify and further explore angle bias.
 
-In this project, I look at the angle bias of players when releasing the ball(passes and shots). This angle I'm exploring is the angle between the direction the player is facing the moment of the release and the direction ball goes. I then visualize and look for patterns to find insight on these angles.
+In this project, I look at the angle bias of players when releasing the ball(passes and shots). This angle I'm exploring is the angle between the direction the player is facing the moment of the release and the direction ball goes. I then visualize and look for patterns to find insight on these angles.I recognize there is a lot more to angle bias but for convenience I use the "angle bias" to refer to this release angle.
 
 ## Method
 ### Finding Angles Using Body Pose Data
@@ -28,16 +28,14 @@ Because there's only two matches of body pose data available, I used the trackin
 | Passes + shots measured | 15,362 | 1,795 |
 | Players scored (min. passes) | 105 (50+) | 34 (25+) |
 | Players with bias above chance (p < 0.05) | **31 (30%)** | **16 (47%)** |
-| Split-half consistency, bias score (r) | 0.16 (p < 0.001) | 0.39 (p < 0.001) |
+| Split-half consistency, bias score r value | 0.16 (p < 0.001) | 0.39 (p < 0.001) |
 
 *A player's p is how often 300 simulated players, passing at random angles drawn from the similar passes, look as biased as the real one. r is the correlation between bias scores measured on two random halves of each player's passes; its p comes from shuffling the halves between players.*
 
-- <n> of <m> players clearly above chance (p < 0.05) for velocity, <n> of <m> for hips (about 5% expected by luck).
-- Example player(s): <figure from figures.py>.
-- Shots: all <n> shots vs moving direction: one sharp preferred angle about 55° to the right (51–61°: 38 shots vs ~21
-  on a smooth curve; chance of a bump that big anywhere ≈ 1%), no mirror peak on the left.
+Even with conservative adjustments and limited data, we can see that angle bias is a real, player-specific trait that differs between players.
 
 ![T. Mrčela: pass angles relative to hip facing, actual vs expected](figures/player_T_Mrcela_hips.png)
+*Taken from the streamlit*
 
 ## ✏️ Limitations
 - 20 matches; body pose only 2 matches (~1,800 passes).
