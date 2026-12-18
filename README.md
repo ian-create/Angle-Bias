@@ -6,7 +6,7 @@ Live app: https://angle-bias-az7t7igacehwt4x6yki6xa.streamlit.app/
 ## Introduction
 Angle bias is a term often used in video scouting. However, it's almost always used as either a general descriptor or just to describe ambipedalness. In this project I hope to use data to quantify and further explore angle bias.
 
-In this project, I look at the angle bias of players when releasing the ball(passes and shots). This angle I'm exploring is the angle between the direction the player is facing the moment of the release and the direction ball goes. I then visualize and look for patterns to find insight on these angles.I recognize there is a lot more to angle bias but for convenience I use the "angle bias" to refer to this release angle.
+In this project, I look at the angle bias of players when releasing the ball(passes and shots). This angle I'm exploring is the angle between the direction the player is facing the moment of the release and the direction ball goes. I then visualize and look for patterns to find insight on these angles. I recognize there is a lot more to angle bias but for convenience I use the "angle bias" to refer to this release angle.
 
 ## Method
 ### Finding Angles Using Body Pose Data
@@ -14,13 +14,13 @@ I use the body pose data to find the direction the hips are facing at the moment
 - The direction of the hips is preferred over the shoulders because they gave the most consistent angle bias across both pose matches; the shoulders often turn towards the target early and twist with the kick.
 
 I then take the ball's direction over the 0.4 s after release. The angle is the ball's direction relative to the hips. Plotting all of a player's angles gives a basic idea of which angles they use more or less. However, a player's personal angle bias is confounded with the location and direction of the pass.
-- For example, a fullback on the touchline can only pass inside, so whether those passes go to his left or right mostly depends on whether he is facing up or down the pitch
+- For example, a fullback on the touchline can only pass inside, so whether those passes go to his left or right mostly depends on whether he is facing up or down the pitch.
 
 To combat this issue, I used nearest-neighbor matching so each pass is compared to the 30 most similar passes by other players (based on start location and direction) to create an expected distribution of angles which is then compared to the actual angle distribution of the player.
 - Note that because players are likely to place themselves in locations and situations that match their preferred angles, the confounder is also partly a mediator so this adjustment is likely conservative.
 
 ### Using player velocity to expand dataset
-Because there's only two matches of body pose data available, I used the tracking data to track the direction the player was moving at the moment of release. A few other small changes were made as well to better accommodate for the different data. Since a player is usually moving in the direction they're facing, this allowed me to expand my dataset to all 20 games. Although this data was less accurate, I was still able to find patterns and draw conclusions from this data.
+Because there's only two matches of body pose data available, I used the tracking data to track the direction the player was moving at the moment of release. A few other small changes were made as well to better accommodate for the different data. Since a player is usually roughly moving in the direction they're facing, this allowed me to expand my dataset to all 20 games. Although this data was less accurate, I was still able to find patterns and draw conclusions from this data.
 
 ## Results
 | | Velocity (20 games) | Body pose (2 games) |
@@ -38,15 +38,16 @@ Even with conservative adjustments and limited data, we can see from the table t
 
 *__Figure 1.__ Taken from the streamlit*
 
-This figure visualizes Mrčela's angle bias, we can see that he prefers the diagonal angles to each side(around 30° on the left an 45° on the right) and avoids the straight ahead angle.
+This figure visualizes Mrčela's angle bias, we can see that he prefers the diagonal angles to each side(around 30° on the left and 45° on the right) and avoids the straight ahead angle.
 
 ## Open-source potential
 *analysis.py* and *app.py* can be used by scouts and analysts to visualize and analyze angle bias on any Kloppy formatted tracking data or Skillcorner body pose data. This can also be added upon to further explore angle bias in future work.
 
-## Future work
--  With more data per player, we could do more detailed analysis. 
-* Ex. analyzing only shots, types of passes, different situations like under pressure ect.
-- 
+## Limitations + Future work
+- With more data, we could do more detailed analysis. 
+  - Ex. analyzing only shots, types of passes, left vs right foot, different situations like under pressure etc.
+- A full angle bias analysis shouldn't just be about the release but include every single touch. I think this is likely where the most value is at.
+  - In the streamlit I have a visualization that is where the ball is when the player has possession. However, I couldn't figure out how to accurately identify every touch of the ball.
 
 ## Run it
 Python 3.11 or newer.
