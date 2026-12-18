@@ -17,9 +17,10 @@ In this project, I look at the angle bias of players when releasing the ball(pas
 ### Finding Angles Using Body Pose Data
 I use the body pose data to find the direction the hips are facing at the moment of release, taken as the frame (within ±0.2 s of SkillCorner's pass frame) where the ball is closest to one of the passer's feet.
 - The direction of the hips is preferred over the shoulders because they gave the most consistent angle bias across both pose matches; the shoulders often turn towards the target early and twist with the kick.
+
 I then take the ball's direction over the 0.4 s after release. The angle is the ball's direction relative to the hips. Plotting all of a player's angles gives a basic idea of which angles they use more or less. However, a player's personal angle bias is confounded with the location and direction of the pass.
 - For example, a fullback on the touchline can only pass inside, so whether those passes go to his left or right mostly depends on whether he is facing up or down the pitch
-- For example, a fullback that mostly plays the ball from the edge of the field has half of the horizontal angles cut off and so angles horizontally solely depend on if the pass is played facing forward or backwards.
+
 To combat this issue, I used nearest-neighbor matching so each pass is compared to the 30 most similar passes by other players(based on start location and direction) to created a expected distribution of angles which is then compared to the actual angle distribution of the player.
 - Note that because players are likely to place themselves in locations and situations that match their preferred angles, the confounder is also partly a mediator so this adjustment is likely conservative.
 
