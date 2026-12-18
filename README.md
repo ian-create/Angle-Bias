@@ -23,15 +23,14 @@ To combat this issue, I used nearest-neighbor matching so each pass is compared 
 Because there's only two matches of body pose data available, I used the tracking data to track the direction the player was moving at the moment of release. A few other small changes were made as well to better accommodate for the different data. Since a player is usually moving in the direction they're facing, this allowed me to expand my dataset to all 20 games. Although this data was less accurate, I was still able to find patterns and draw conclusions from this data.
 
 ## Results
-| | Velocity (moving direction) | Body pose (hip facing) |
+| | Velocity (20 games) | Body pose (2 games) |
 |---|---|---|
-| Matches | 20 | 2 |
 | Passes + shots measured | 15,362 | 1,795 |
 | Players scored (min. passes) | 105 (50+) | 34 (25+) |
 | Players with bias above chance (p < 0.05) | **31 (30%)** | **16 (47%)** |
-| Overall p (that many players by luck alone) | < 0.0001 | < 0.0001 |
-| Split-half consistency, left vs expected (r) | 0.31 (p < 0.001) | 0.69 (p < 0.001) |
 | Split-half consistency, bias score (r) | 0.16 (p < 0.001) | 0.39 (p < 0.001) |
+
+<sub>A player's p is how often 300 simulated players, passing at random angles drawn from the similar passes, look as biased as the real one. r is the correlation between bias scores measured on two random halves of each player's passes; its p comes from shuffling the halves between players.</sub>
 
 - <n> of <m> players clearly above chance (p < 0.05) for velocity, <n> of <m> for hips (about 5% expected by luck).
 - Example player(s): <figure from figures.py>.
