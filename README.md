@@ -28,45 +28,40 @@ Because there's only two matches of body pose data available, I used the trackin
 | Passes + shots measured | 15,362 | 1,795 |
 | Players scored (min. passes) | 105 (50+) | 34 (25+) |
 | Players with bias above chance (p < 0.05) | **31 (30%)** | **16 (47%)** |
-| Split-half consistency, bias score r value | 0.16 (p < 0.001) | 0.39 (p < 0.001) |
+| Split-half consistency, bias score r-value | 0.16 (p < 0.001) | 0.39 (p < 0.001) |
 
-*__Table 1.__ A player's p is how often 300 simulated players, passing at random angles drawn from the similar passes, look as biased as the real one. r is the correlation between bias scores measured on two random halves of each player's passes; its p comes from shuffling the halves between players.*
+*__Table 1.__ A player's p-value is how often 300 simulated players, passing at random angles drawn from the similar passes, look as biased as the real one. r-value is the correlation between bias scores measured on two random halves of each player's passes; its p-value comes from shuffling the halves between players.*
 
-Even with conservative adjustments and limited data, we can see that angle bias is a real, player-specific trait that differs between players.
+Even with conservative adjustments and limited data, we can see from the table that angle bias is a real, player-specific trait that differs between players.
 
 ![T. Mrčela: pass angles relative to hip facing, actual vs expected](figures/player_T_Mrcela_hips.png)
+
 *__Figure 1.__ Taken from the streamlit*
 
-## ✏️ Limitations
-- 20 matches; body pose only 2 matches (~1,800 passes).
-- No foot information in the data; moving direction is unstable below 0.5 m/s (those passes are left out).
+This figure visualizes Mrčela's angle bias, we can see that he prefers the diagonal angles to each side(around 30° on the left an 45° on the right) and avoids the straight ahead angle.
 
-## ✏️ Open-source potential
-- `analysis.py` is self-contained: the angle measures, the "same pass" expected and the bias test can be applied to
-  any tracking data with velocities (and body pose where available).
+## Open-source potential
+*analysis.py* and *app.py* can be used by scouts and analysts to visualize and analyze angle bias on any Kloppy formatted tracking data or Skillcorner body pose data. This can also be added upon to further explore angle bias in future work.
+
+## Future work
+-  With more data per player, we could do more detailed analysis. 
+* Ex. analyzing only shots, types of passes, different situations like under pressure ect.
+- 
 
 ## Run it
-
 Python 3.11 or newer.
 
 ```
 pip install -r requirements.txt
-python data.py          # once: downloads the open data (about 3 GB in total) and builds ./data. Takes a while.
-streamlit run app.py    # the explorer, opens in the browser
-python figures.py       # the README figures (./figures) and the numbers quoted above
+streamlit run app.py     # the app (downloads the prepared tables on first run)
+python figures.py        # the figures and numbers in this README (add --consistency for Table 1's r values)
 ```
 
-The hosted app does not run `data.py`: when `./data` is missing it downloads the same tables, zipped with
-`python data.py --package`, from this repository's GitHub release.
+To rebuild everything from the raw SkillCorner open data instead (about 3 GB of downloads): `python data.py`.
 
-`python figures.py --consistency` also runs the split-half consistency check (a few minutes).
-If you already have the data locally: `python data.py --opendata <opendata>/data --bodypose <folder with the .jsonl.zip files>`.
+- `data.py`: downloads the open data and builds the tables in `./data`
+- `analysis.py`: all the methods (angles, hip facing, similar-pass matching, bias score, tests)
+- `app.py`: the Streamlit app
+- `figures.py`: the README figures and numbers
 
-| File | What it does |
-|---|---|
-| `data.py` | downloads the SkillCorner open data (GitHub, Hugging Face) and builds the tables in `./data` |
-| `analysis.py` | every method: angle measurement, hip facing, camera fix, expected angles, bias test, shot peak test |
-| `app.py` | Streamlit app: player table, player pages |
-| `figures.py` | the figures and numbers used in this README and the video |
-
-Built with kloppy, unravelsports, mplsoccer, scikit-learn, Streamlit and Plotly. Licence: MIT (`LICENSE.md`).
+Licence: MIT (`LICENSE.md`).

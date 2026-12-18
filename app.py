@@ -40,13 +40,12 @@ BG, PITCH_LINE, TEXT = "#14161C", "#2C3442", "#E6EDF3"
 PRIMARY, SECONDARY, AMBER, CORAL = "#66E0C2", "#C59BFF", "#FFC46B", "#FF8FA3"
 SHOT_COLOR, FAILED_COLOR, MUTED = "#FFFFFF", "#6B7280", "#8B93A1"
 
-# Hosted app: no ./data yet, so download the zipped tables (python data.py --package) from this GitHub release.
-# Running locally: python data.py builds ./data from the raw open data and this is never used.
-TABLES_URL = "https://github.com/ian-create/Angle-Bias/releases/download/v1/angle_bias_tables.zip"
+# No ./data yet (hosted app, or a fresh clone): download the prepared tables (python data.py --package) from
+# this repo's GitHub release. python data.py instead rebuilds ./data from the raw open data.
 if not an.tablesExist():
     try:
         with st.spinner("Downloading the prepared tables (once)..."):
-            an.downloadTables(TABLES_URL)
+            an.downloadTables()
     except Exception:
         st.error("No data yet: run  `python data.py`  once (it downloads the open data and builds ./data).")
         st.stop()

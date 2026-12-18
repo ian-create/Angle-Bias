@@ -26,6 +26,7 @@ POSE_POSSESSION_FILE = DATA_DIR / "pose_possession.parquet"  # hip facing + ball
 
 TABLE_FILES = [EVENTS_FILE, PLAYERS_FILE, POSE_KICKS_FILE, POSE_POSSESSION_FILE]
 TABLES_ZIP = "angle_bias_tables.zip"   # the four tables zipped (python data.py --package), for the hosted app
+TABLES_URL = "https://github.com/ian-create/Angle-Bias/releases/download/v1/" + TABLES_ZIP   # where that zip is published
 
 POSE_MATCHES = [1925299, 1996435]   # the two matches with body pose data
 
@@ -211,7 +212,7 @@ def tablesExist():
     return all(f.exists() for f in TABLE_FILES)
 
 
-def downloadTables(url):
+def downloadTables(url=TABLES_URL):
     """Download the zipped tables (made by data.py --package) and unzip them into ./data.
     Used by the hosted app, where running data.py (about 3 GB of downloads) is not practical."""
     import io, zipfile, requests

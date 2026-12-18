@@ -103,6 +103,9 @@ def main():
     parser.add_argument("--consistency", action="store_true", help="also run the split-half consistency check")
     args = parser.parse_args()
     OUT_DIR.mkdir(exist_ok=True)
+    if not an.tablesExist():   # no ./data yet: use the prepared tables instead of running data.py
+        print("Downloading the prepared tables...")
+        an.downloadTables()
     events, players = an.loadEvents(), an.loadPlayers()
     names = players.sort_values("match_date").groupby("player_id")["player_name"].last()
 
