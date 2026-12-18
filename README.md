@@ -30,7 +30,7 @@ Because there's only two matches of body pose data available, I used the trackin
 | Players with bias above chance (p < 0.05) | **31 (30%)** | **16 (47%)** |
 | Split-half consistency, bias score (r) | 0.16 (p < 0.001) | 0.39 (p < 0.001) |
 
-<sub>A player's p is how often 300 simulated players, passing at random angles drawn from the similar passes, look as biased as the real one. r is the correlation between bias scores measured on two random halves of each player's passes; its p comes from shuffling the halves between players.</sub>
+*A player's p is how often 300 simulated players, passing at random angles drawn from the similar passes, look as biased as the real one. r is the correlation between bias scores measured on two random halves of each player's passes; its p comes from shuffling the halves between players.*
 
 - <n> of <m> players clearly above chance (p < 0.05) for velocity, <n> of <m> for hips (about 5% expected by luck).
 - Example player(s): <figure from figures.py>.
