@@ -53,11 +53,13 @@ Python 3.11 or newer.
 
 ```
 pip install -r requirements.txt
-streamlit run app.py     # the app (downloads the prepared tables on first run)
+python data.py           # downloads the SkillCorner open data (about 3 GB) and builds the tables in ./data
+streamlit run app.py     # the app
 python figures.py        # the figures and numbers in this README (add --consistency for Table 1's r values)
 ```
 
-To rebuild everything from the raw SkillCorner open data instead (about 3 GB of downloads): `python data.py`.
+Shortcut (optional): skip `python data.py`. The app and `figures.py` then download the same tables, already built by
+`data.py` from the open data (3 MB, from this repo's GitHub release).
 
 - `data.py`: downloads the open data and builds the tables in `./data`
 - `analysis.py`: all the methods (angles, hip facing, similar-pass matching, bias score, tests)
