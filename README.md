@@ -1,3 +1,4 @@
+# Angle Bias
 Video: <YouTube link, max 3 minutes>
 
 Live app: https://angle-bias-az7t7igacehwt4x6yki6xa.streamlit.app/
@@ -7,7 +8,7 @@ Angle bias is a term often used in video scouting. However, it's almost always u
 
 In this project, I look at the angle bias of players when releasing the ball(passes and shots). This angle I'm exploring is the angle between the direction the player is facing the moment of the release and the direction ball goes. I then visualize and look for patterns to find insight on these angles.
 
-## ✏️ Method
+## Method
 ### Finding Angles Using Body Pose Data
 I use the body pose data to find the direction the hips are facing at the moment of release, taken as the frame (within ±0.2 s of SkillCorner's pass frame) where the ball is closest to one of the passer's feet.
 - The direction of the hips is preferred over the shoulders because they gave the most consistent angle bias across both pose matches; the shoulders often turn towards the target early and twist with the kick.
@@ -19,17 +20,15 @@ To combat this issue, I used nearest-neighbor matching so each pass is compared 
 - Note that because players are likely to place themselves in locations and situations that match their preferred angles, the confounder is also partly a mediator so this adjustment is likely conservative.
 
 ### Using player velocity to expand dataset
-Because there's only two matches of body pose data available, I used the tracking data to track the direction the player was moving at the moment of release. Since a player is usually moving in the direction they're facing, this allowed me to expand my dataset to all 20 games. Although this data was less accurate, I as still able to find patterns and draw conclusions from this data.
+Because there's only two matches of body pose data available, I used the tracking data to track the direction the player was moving at the moment of release. A few other small changes were made as well to better accommodate for the different data. Since a player is usually moving in the direction they're facing, this allowed me to expand my dataset to all 20 games. Although this data was less accurate, I was still able to find patterns and draw conclusions from this data.
 
 ## Results
 | | Velocity (moving direction) | Body pose (hip facing) |
 |---|---|---|
 | Matches | 20 | 2 |
 | Passes + shots measured | 15,362 | 1,795 |
-| Similar passes per comparison | 50 | 30 |
 | Players scored (min. passes) | 105 (50+) | 34 (25+) |
 | Players with bias above chance (p < 0.05) | **31 (30%)** | **16 (47%)** |
-| Expected by luck alone | ~5 | ~2 |
 | Split-half consistency, left vs expected (r) | 0.31 | 0.69 |
 | Split-half consistency, bias score (r) | 0.16 | 0.39 |
 

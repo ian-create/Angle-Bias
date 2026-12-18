@@ -18,6 +18,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from scipy.stats import binomtest
+
 import analysis as an
 
 OUT_DIR = Path(__file__).resolve().parent / "figures"
@@ -111,6 +113,10 @@ def main():
         sig = table[table["p_value"] < 0.05]
         print(f"{mode}: {len(kicks)} passes + shots, {len(table)} players with {an.SETTINGS[mode]['min_bias']}+, "
               f"{len(sig)} clearly above chance (p < 0.05; about {0.05 * len(table):.0f} expected by luck alone)")
+        # Overall test: if no player had a real bias, each would still pass p < 0.05 with probability 0.05.
+        # binomtest gives the chance of at least this many passing by luck alone.
+        overall = binomtest(len(sig), len(table), 0.05, alternative="greater").pvalue
+        print(f"   overall p (that many players above chance by luck alone) = {overall:.1e}")
         print("   strongest: " + ", ".join(f"{names[p]} {100 * b:.1f}" for p, b in zip(table["player_id"][:5], table["bias"][:5])))
         if args.consistency:
             c = an.splitHalfConsistency(kicks, mode)
