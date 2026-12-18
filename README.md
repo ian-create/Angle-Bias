@@ -8,18 +8,23 @@ Video: <YouTube link, max 3 minutes>
 
 Live app: https://angle-bias-az7t7igacehwt4x6yki6xa.streamlit.app/
 
-## ✏️ Why angle bias
-- Scouts and analysts look at where a player passes on the pitch, rarely at the angle relative to their own body or run.
-- Idea: some players consistently play passes at particular angles relative to their moving direction / body
-  (e.g. always opening up to one side), more than other players making the same passes.
-- Who it is for: scouts (profiling a player's habits), analysts and coaches (opponent analysis, pressing traps
-  that close the preferred side), players (awareness of their own habits).
+## Introduction
+Angle bias is a term often used in video scouting. However, it's almost always used as either a general descriptor or just to describe ambipedalness. In this project I hope to use data to quantify and further explore angle bias.
 
-## ✏️ Data
-- SkillCorner open data, A-League 2024/25: 20 matches of tracking + dynamic events; body pose for 2 of them.
-- Only the provided data is used; everything is downloaded by `data.py`.
+In this project, I look at the angle bias of players when releasing the ball(passes and shots). This angle I'm exploring is the angle between the direction the player is facing the moment of the release and the direction ball goes. I then visualize and look for patterns to find insight on these angles.
 
 ## ✏️ Method
+### Finding Angles Using Body Pose Data
+I use the body pose data to find the direction the hips are facing at the moment of release, taken as the frame (within ±0.2 s of SkillCorner's pass frame) where the ball is closest to one of the passer's feet.
+- The direction of the hips is preferred over the shoulders because they gave the most consistent angle bias across both pose matches; the shoulders often turn towards the target early and twist with the kick.
+I then take the ball's direction over the 0.4 s after release. The angle is the ball's direction relative to the hips. Plotting all of a player's angles gives a basic idea of which angles they use more or less. However, a player's personal angle bias is confounded with the location and direction of the pass.
+- For example, a fullback on the touchline can only pass inside, so whether those passes go to his left or right mostly depends on whether he is facing up or down the pitch
+- For example, a fullback that mostly plays the ball from the edge of the field has half of the horizontal angles cut off and so angles horizontally solely depend on if the pass is played facing forward or backwards.
+To combat this issue, I used nearest-neighbor matching so each pass is compared to the 30 most similar passes by other players(based on start location and direction) to created a expected distribution of angles which is then compared to the actual angle distribution of the player.
+- Note that because players are likely to place themselves in locations and situations that match their preferred angles, the confounder is also partly a mediator so this adjustment is likely conservative.
+
+![T. Mrčela: pass angles relative to hip facing, actual vs expected](figures/player_T_Mrcela_hips.png)
+
 - Each pass and shot: the angle between the ball's direction (first 0.5 s) and
   (a) the passer's moving direction (velocity from tracking, all 20 matches), and
   (b) the direction the hips face at the kick (body pose, 2 matches). Hips were more consistent than shoulders,

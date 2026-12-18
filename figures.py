@@ -10,6 +10,7 @@ Every number quoted in the README comes from this script (or from the app, which
 """
 
 import argparse
+import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -85,7 +86,8 @@ def playerFigure(kicks, players, pid, mode):
     ax.set_ylim(0, max(b["actual"].max(), b["expected"].max()) * 1.1)
     caption(ax, f"actual (gold) vs expected (grey) · bias {100 * b['bias']:.1f} · p = {b['p_value']:.3f}")
     fig.tight_layout()
-    path = OUT_DIR / f"player_{name.replace(' ', '_').replace('.', '')}_{mode}.png"
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()   # "Mrčela" -> "Mrcela"
+    path = OUT_DIR / f"player_{ascii_name.replace(' ', '_').replace('.', '')}_{mode}.png"
     fig.savefig(path, dpi=150, facecolor=BG)
     plt.close(fig)
     return path
@@ -94,6 +96,8 @@ def playerFigure(kicks, players, pid, mode):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--player", help="player name (as in the app) for the player example figure; default: the strongest bias")
+    parser.add_argument("--hips-player", default="T. Mrčela",
+                        help="player for the body pose example figure (default T. Mrčela: avoids passing straight where his hips face)")
     parser.add_argument("--consistency", action="store_true", help="also run the split-half consistency check")
     args = parser.parse_args()
     OUT_DIR.mkdir(exist_ok=True)
@@ -114,6 +118,9 @@ def main():
                   f"left vs expected r = {c['left_excess_r']:.2f}, bias score r = {c['bias_r']:.2f}")
         if mode == an.VELOCITY:
             pid = table["player_id"].iloc[0] if not args.player else names[names == args.player].index[0]
+            print(f"   figure: {playerFigure(kicks, players, pid, mode).name}")
+        else:
+            pid = names[names == args.hips_player].index[0]
             print(f"   figure: {playerFigure(kicks, players, pid, mode).name}")
 
     print("\n== Shots vs moving direction")
