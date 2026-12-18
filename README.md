@@ -59,7 +59,7 @@ streamlit run app.py     # the app
 python figures.py        # the figures and numbers in this README (add --consistency for Table 1's r values)
 ```
 
-Faster shortcut: don't have to redownload all the data.
+Faster shortcut (skips the 3 GB download):
 
 ```
 pip install -r requirements.txt
