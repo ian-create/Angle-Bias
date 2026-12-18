@@ -32,10 +32,12 @@ Because there's only two matches of body pose data available, I used the trackin
 | Expected by luck alone | ~5 | ~2 |
 | Split-half consistency, left vs expected (r) | 0.31 | 0.69 |
 | Split-half consistency, bias score (r) | 0.16 | 0.39 |
+
 - <n> of <m> players clearly above chance (p < 0.05) for velocity, <n> of <m> for hips (about 5% expected by luck).
 - Example player(s): <figure from figures.py>.
 - Shots: all <n> shots vs moving direction: one sharp preferred angle about 55° to the right (51–61°: 38 shots vs ~21
   on a smooth curve; chance of a bump that big anywhere ≈ 1%), no mirror peak on the left.
+
 ![T. Mrčela: pass angles relative to hip facing, actual vs expected](figures/player_T_Mrcela_hips.png)
 
 ## ✏️ Limitations
