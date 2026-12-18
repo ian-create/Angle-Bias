@@ -318,10 +318,12 @@ def biasTable(kicks, mode):
     return pd.DataFrame(rows).sort_values("bias", ascending=False).reset_index(drop=True)
 
 
-def splitHalfConsistency(kicks, mode, nSplits=30, nSim=60, seed=0):
+def splitHalfConsistency(kicks, mode, nSplits=30, nSim=60, nPerm=2000, seed=0):
     """Is a player's bias a stable trait? Each player's passes are split into two random halves, and the
     correlation between the halves (across players) is measured, repeated nSplits times.
-    Returns the mean correlation for left_excess (share left vs expected) and for the bias score."""
+    Returns the mean correlation for left_excess (share left vs expected) and for the bias score, each with a
+    permutation p-value: the second halves are shuffled between players (breaking any real link between a player's
+    two halves) and the mean correlation recomputed nPerm times; p = share of shuffles at least as high."""
     rng = np.random.default_rng(seed)
     angles, owner = kicks["angle"].to_numpy(), kicks["player_id"].to_numpy()
     nb = similarPasses(kicks, mode, np.arange(len(kicks)))
@@ -336,7 +338,7 @@ def splitHalfConsistency(kicks, mode, nSplits=30, nSim=60, seed=0):
         pick = rng.integers(0, nb.shape[1], size=(nSim, len(idx)))
         return tvd - (0.5 * np.abs(angleDensity(angles[nb[idx][np.arange(len(idx)), pick]]) - expected).sum(axis=1)).mean()
 
-    rLeft, rBias = [], []
+    rLeft, rBias, splits = [], [], []
     for _ in range(nSplits):
         half = rng.random(len(kicks)) < 0.5
         rows = []
@@ -346,9 +348,18 @@ def splitHalfConsistency(kicks, mode, nSplits=30, nSim=60, seed=0):
             if len(a) >= minHalf and len(b) >= minHalf:
                 rows.append((leftExcess[a].mean(), leftExcess[b].mean(), score(a), score(b)))
         r = np.array(rows)
+        splits.append(r)
         rLeft.append(np.corrcoef(r[:, 0], r[:, 1])[0, 1])
         rBias.append(np.corrcoef(r[:, 2], r[:, 3])[0, 1])
-    return {"players": len(players), "left_excess_r": float(np.mean(rLeft)), "bias_r": float(np.mean(rBias))}
+    permLeft, permBias = np.zeros(nPerm), np.zeros(nPerm)
+    for i in range(nPerm):
+        for r in splits:
+            order = rng.permutation(len(r))       # pair each first half with another player's second half
+            permLeft[i] += np.corrcoef(r[:, 0], r[order, 1])[0, 1] / len(splits)
+            permBias[i] += np.corrcoef(r[:, 2], r[order, 3])[0, 1] / len(splits)
+    pValue = lambda real, perm: (1 + (perm >= real).sum()) / (1 + nPerm)
+    return {"players": len(players), "left_excess_r": float(np.mean(rLeft)), "bias_r": float(np.mean(rBias)),
+            "left_excess_p": pValue(np.mean(rLeft), permLeft), "bias_p": pValue(np.mean(rBias), permBias)}
 
 
 # ================================================================ 5. SHOTS: PREFERRED ANGLES

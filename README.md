@@ -30,8 +30,8 @@ Because there's only two matches of body pose data available, I used the trackin
 | Players scored (min. passes) | 105 (50+) | 34 (25+) |
 | Players with bias above chance (p < 0.05) | **31 (30%)** | **16 (47%)** |
 | Overall p (that many players by luck alone) | < 0.0001 | < 0.0001 |
-| Split-half consistency, left vs expected (r) | 0.31 | 0.69 |
-| Split-half consistency, bias score (r) | 0.16 | 0.39 |
+| Split-half consistency, left vs expected (r) | 0.31 (p < 0.001) | 0.69 (p < 0.001) |
+| Split-half consistency, bias score (r) | 0.16 (p < 0.001) | 0.39 (p < 0.001) |
 
 - <n> of <m> players clearly above chance (p < 0.05) for velocity, <n> of <m> for hips (about 5% expected by luck).
 - Example player(s): <figure from figures.py>.

@@ -121,7 +121,8 @@ def main():
         if args.consistency:
             c = an.splitHalfConsistency(kicks, mode)
             print(f"   split-half consistency ({c['players']} players, 30 random splits): "
-                  f"left vs expected r = {c['left_excess_r']:.2f}, bias score r = {c['bias_r']:.2f}")
+                  f"left vs expected r = {c['left_excess_r']:.2f} (p = {c['left_excess_p']:.4f}), "
+                  f"bias score r = {c['bias_r']:.2f} (p = {c['bias_p']:.4f})")
         if mode == an.VELOCITY:
             pid = table["player_id"].iloc[0] if not args.player else names[names == args.player].index[0]
             print(f"   figure: {playerFigure(kicks, players, pid, mode).name}")
