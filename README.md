@@ -30,12 +30,12 @@ Because there's only two matches of body pose data available, I used the trackin
 | Players with bias above chance (p < 0.05) | **31 (30%)** | **16 (47%)** |
 | Split-half consistency, bias score r value | 0.16 (p < 0.001) | 0.39 (p < 0.001) |
 
-*A player's p is how often 300 simulated players, passing at random angles drawn from the similar passes, look as biased as the real one. r is the correlation between bias scores measured on two random halves of each player's passes; its p comes from shuffling the halves between players.*
+*__Table 1.__ A player's p is how often 300 simulated players, passing at random angles drawn from the similar passes, look as biased as the real one. r is the correlation between bias scores measured on two random halves of each player's passes; its p comes from shuffling the halves between players.*
 
 Even with conservative adjustments and limited data, we can see that angle bias is a real, player-specific trait that differs between players.
 
 ![T. Mrčela: pass angles relative to hip facing, actual vs expected](figures/player_T_Mrcela_hips.png)
-*Taken from the streamlit*
+*__Figure 1.__ Taken from the streamlit*
 
 ## ✏️ Limitations
 - 20 matches; body pose only 2 matches (~1,800 passes).
