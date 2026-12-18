@@ -1,9 +1,3 @@
-# Angle bias: the directions players pass relative to how they move and face
-
-> **DRAFT.** The rules require the README to be in your own words and to match your video. The sections below
-> marked ✏️ are notes (facts and numbers) to rewrite in your own words, then delete these notes.
-> Limit: 1,000 words and at most 2 figures/tables in total.
-
 Video: <YouTube link, max 3 minutes>
 
 Live app: https://angle-bias-az7t7igacehwt4x6yki6xa.streamlit.app/
@@ -21,28 +15,28 @@ I use the body pose data to find the direction the hips are facing at the moment
 I then take the ball's direction over the 0.4 s after release. The angle is the ball's direction relative to the hips. Plotting all of a player's angles gives a basic idea of which angles they use more or less. However, a player's personal angle bias is confounded with the location and direction of the pass.
 - For example, a fullback on the touchline can only pass inside, so whether those passes go to his left or right mostly depends on whether he is facing up or down the pitch
 
-To combat this issue, I used nearest-neighbor matching so each pass is compared to the 30 most similar passes by other players(based on start location and direction) to created a expected distribution of angles which is then compared to the actual angle distribution of the player.
+To combat this issue, I used nearest-neighbor matching so each pass is compared to the 30 most similar passes by other players (based on start location and direction) to create an expected distribution of angles which is then compared to the actual angle distribution of the player.
 - Note that because players are likely to place themselves in locations and situations that match their preferred angles, the confounder is also partly a mediator so this adjustment is likely conservative.
 
-![T. Mrčela: pass angles relative to hip facing, actual vs expected](figures/player_T_Mrcela_hips.png)
+### Using player velocity to expand dataset
+Because there's only two matches of body pose data available, I used the tracking data to track the direction the player was moving at the moment of release. Since a player is usually moving in the direction they're facing, this allowed me to expand my dataset to all 20 games. Although this data was less accurate, I as still able to find patterns and draw conclusions from this data.
 
-- Each pass and shot: the angle between the ball's direction (first 0.5 s) and
-  (a) the passer's moving direction (velocity from tracking, all 20 matches), and
-  (b) the direction the hips face at the kick (body pose, 2 matches). Hips were more consistent than shoulders,
-  head or both combined (the shoulders twist with the kick, the head turns to scan).
-- Expected: for every pass, the 50 most similar passes by *other* players (30 for body pose): same start spot and
-  same direction on the pitch. So the comparison is "same pass, different player": only the body / run differs.
-- Own angle bias = share of a player's passes at angles the expected distribution doesn't account for (total
-  variation distance), minus what luck gives for that many passes (300 simulated players). p-value from the same
-  simulations.
-- Check that it is a trait: split each player's passes into random halves; the halves agree (r = <from figures.py --consistency>).
-- Camera fix for "where the ball is" (body pose and ball are tracked separately: a per-area offset is removed).
-
-## ✏️ Results
+## Results
+| | Velocity (moving direction) | Body pose (hip facing) |
+|---|---|---|
+| Matches | 20 | 2 |
+| Passes + shots measured | 15,362 | 1,795 |
+| Similar passes per comparison | 50 | 30 |
+| Players scored (min. passes) | 105 (50+) | 34 (25+) |
+| Players with bias above chance (p < 0.05) | **31 (30%)** | **16 (47%)** |
+| Expected by luck alone | ~5 | ~2 |
+| Split-half consistency, left vs expected (r) | 0.31 | 0.69 |
+| Split-half consistency, bias score (r) | 0.16 | 0.39 |
 - <n> of <m> players clearly above chance (p < 0.05) for velocity, <n> of <m> for hips (about 5% expected by luck).
 - Example player(s): <figure from figures.py>.
 - Shots: all <n> shots vs moving direction: one sharp preferred angle about 55° to the right (51–61°: 38 shots vs ~21
   on a smooth curve; chance of a bump that big anywhere ≈ 1%), no mirror peak on the left.
+![T. Mrčela: pass angles relative to hip facing, actual vs expected](figures/player_T_Mrcela_hips.png)
 
 ## ✏️ Limitations
 - 20 matches; body pose only 2 matches (~1,800 passes).
