@@ -38,7 +38,9 @@ Even with conservative adjustments and limited data, we can see from the table t
 
 *__Figure 1.__ Taken from the Streamlit*
 
-This figure visualizes Mrčela's angle bias, and we can see that he prefers the diagonal angles to each side (around 30° on the left and 45° on the right) and avoids the straight-ahead angle. His coaches could see this and try to create more diagonally angled passing options for him; an opposition analyst could tell their players to focus on cutting off diagonal passing lanes based on his body orientation; a scout could better see how well Mrčela fits a team whose build-up shape gives the center-back a diagonal option to each side.
+This figure visualizes Mrčela's angle bias, and we can see that he prefers the diagonal angles to each side (around 30° on the left and 45° on the right) and avoids the straight-ahead angle. 
+
+As an example of practical use: his coaches could see this and try to create more diagonally angled passing options for him; an opposition analyst could tell their players to focus on cutting off diagonal passing lanes based on his body orientation; a scout could better see how well Mrčela fits a team whose build-up shape gives the center-back a diagonal option to each side.
 
 ## Open-source potential
 *analysis.py*, *data.py*, and *app.py* can be used by scouts and analysts to visualize and analyze angle bias on any kloppy-formatted tracking data or SkillCorner body pose data. This can also be built upon to further explore angle bias in future work.
