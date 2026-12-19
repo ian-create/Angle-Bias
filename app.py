@@ -280,7 +280,7 @@ clickableTable = st.components.v2.component("player_table", css=TABLE_CSS, js=TA
 # ---------------------------------------------------------------- state
 # Streamlit forgets a widget's value when the widget isn't drawn on a run (the filters are hidden on player pages).
 # Writing each value back into st.session_state keeps it.
-FILTER_DEFAULTS = {"who": "All players", "search": "", "teams": [], "positions": [], "sortBy": "Passes",
+FILTER_DEFAULTS = {"who": "All players", "teams": [], "positions": [], "sortBy": "Passes",
                    "minMeasured": MIN_TABLE, "analysis": VELOCITY}
 for key, default in FILTER_DEFAULTS.items():
     st.session_state[key] = st.session_state.get(key, default)
@@ -289,6 +289,14 @@ st.session_state.setdefault("pid", None)   # the open player (None = table page)
 
 def openPlayer(pid):
     st.session_state.pid = pid
+
+
+def openSearched():
+    """Search box: picking a name opens that player's page; the box is then cleared for the next search."""
+    pid = st.session_state["playerSearch"]
+    st.session_state["playerSearch"] = None
+    if pid is not None:
+        openPlayer(pid)
 
 
 def backToTable():
@@ -308,8 +316,6 @@ playerOpen = st.session_state.pid is not None
 shown = table[table["Measured"] >= st.session_state["minMeasured"]]
 if st.session_state["who"] == "Body pose only":
     shown = shown[shown["player_id"].isin(poseIds)]
-if st.session_state["search"]:
-    shown = shown[shown["Player"].str.contains(st.session_state["search"], case=False, regex=False)]
 if st.session_state["teams"]:
     shown = shown[shown["Team"].isin(st.session_state["teams"])]
 if st.session_state["positions"]:
@@ -318,11 +324,15 @@ sortColumn = {"Passes": "Measured", "Bias": "Bias"}[st.session_state["sortBy"]]
 shown = shown.sort_values(sortColumn, ascending=False, na_position="last").reset_index(drop=True)
 
 # ---------------------------------------------------------------- sidebar: search & sort (table page) or player list
+# Search: a selectbox filters its options as you type and shows them as a dropdown. It searches every player,
+# whatever the filters below are set to, and picking one opens their page.
+searchNames = table.set_index("player_id").sort_values("Player").apply(lambda r: f"{r.Player} · {r.Team}", axis=1)
+st.sidebar.selectbox("Search player", searchNames.index, index=None, key="playerSearch", on_change=openSearched,
+                     format_func=lambda pid: searchNames[pid], placeholder="Type a name...")
 if not playerOpen:
     st.sidebar.segmented_control("Players", ["All players", "Body pose only"], key="who", width="stretch")
     if st.session_state["who"] is None:
         st.session_state["who"] = "All players"
-    st.sidebar.text_input("Search player", key="search")
     st.sidebar.multiselect("Team", sorted(table["Team"].unique()), key="teams")
     st.sidebar.multiselect("Position", sorted({p for s in table["Positions"] for p in s.split("/")}), key="positions")
     st.sidebar.slider("Minimum passes + shots measured", 1, int(table["Measured"].max()), key="minMeasured")
