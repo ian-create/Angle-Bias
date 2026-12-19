@@ -1,5 +1,5 @@
 # Angle Bias
-Video: <YouTube link, max 3 minutes>
+Video: https://youtu.be/l0s9K-cp15M
 
 Live app: https://angle-bias-az7t7igacehwt4x6yki6xa.streamlit.app/
 
@@ -32,7 +32,7 @@ Because there are only two matches of body pose data available, I used the track
 
 *__Table 1.__ A player's p-value is how often 300 simulated players, passing at random angles drawn from the similar passes, look as biased as the real one. r-value is the correlation between bias scores measured on two random halves of each player's passes; its p-value comes from shuffling the halves between players.*
 
-Even with conservative adjustments and limited data, we can see from the table that angle bias is a real, player-specific trait that differs between players.
+Even with conservative adjustments and limited data, we can see from the table that angle bias is a real, consistent, individual trait that differs between players.
 
 ![T. Mrčela: pass angles relative to hip facing, actual vs expected](figures/player_T_Mrcela_hips.png)
 

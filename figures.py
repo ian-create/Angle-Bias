@@ -17,7 +17,9 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
 
+from scipy.ndimage import gaussian_filter
 from scipy.stats import binomtest
 
 import analysis as an
@@ -63,6 +65,48 @@ def shotsFigure(events):
     fig.savefig(OUT_DIR / "shots_vs_moving_direction.png", dpi=150, facecolor=BG)
     plt.close(fig)
     return angles
+
+
+def shotSpeedFigures(events):
+    """All shots taken while moving, drawn like the app's pass diagram: direction vs moving direction (↑),
+    distance from the centre = shot speed. Two versions: one line per shot, and a heat map."""
+    shots = events[(events["end_type"] == "shot") & (events["player_speed"] >= an.MIN_SPEED)]
+    shots = shots.dropna(subset=["move_ball_angle", "ball_speed"])
+    angles, speeds = shots["move_ball_angle"].to_numpy(), shots["ball_speed"].to_numpy()
+    rTop = float(np.percentile(speeds, 99.5))   # outer ring; the few faster shots are drawn at the ring
+    speeds = np.minimum(speeds, rTop * 0.999)
+    note = f"{len(shots)} shots · ↑ = moving direction · distance from centre = shot speed"
+    paths = []
+
+    # Line version: one line per shot, centre -> (angle, speed)
+    fig, ax = plt.subplots(figsize=(6.5, 6.8), subplot_kw={"projection": "polar"}, facecolor=BG)
+    polarAxes(ax)
+    for ang, r in zip(np.radians(angles), speeds):
+        ax.plot([ang, ang], [0, r], color=LAVENDER, lw=1, alpha=0.5)
+    paths.append("shots_speed_lines.png")
+
+    # Heat map version: same bins and smoothing as the app (15° slices x 8 speed bands)
+    fig2, ax2 = plt.subplots(figsize=(6.5, 6.8), subplot_kw={"projection": "polar"}, facecolor=BG)
+    polarAxes(ax2)
+    thetaEdges = np.arange(-180, 181, 15)
+    rEdges = np.linspace(0, rTop, 9)
+    counts, _, _ = np.histogram2d(angles, speeds, bins=[thetaEdges, rEdges])
+    # gaussian_filter blurs the grid slightly; mode "wrap" joins -180° to +180° so the circle has no seam
+    smooth = gaussian_filter(counts / counts.sum(), sigma=(0.7, 0.5), mode=("wrap", "nearest"))
+    cmap = LinearSegmentedColormap.from_list("heat", [BG, LAVENDER])
+    # pcolormesh fills each (angle, speed) cell; on polar axes the cells become wedges
+    ax2.pcolormesh(np.radians(thetaEdges), rEdges, smooth.T, cmap=cmap, shading="flat")
+    paths.append("shots_speed_heatmap.png")
+
+    for f, a, name in [(fig, ax, paths[0]), (fig2, ax2, paths[1])]:
+        a.plot([0, 0], [0, rTop], color=MUTED, lw=1)
+        a.set_ylim(0, rTop)
+        a.text(np.radians(-35), rTop * 1.04, f"{rTop:.0f} m/s shot speed", color=MUTED, fontsize=9)
+        caption(a, note)
+        f.tight_layout()
+        f.savefig(OUT_DIR / name, dpi=150, facecolor=BG)
+        plt.close(f)
+    return paths
 
 
 def playerFigure(kicks, players, pid, mode):
@@ -139,6 +183,7 @@ def main():
     print(f"{t['n']} shots; biggest 10° bump centred {t['centre']:+.0f}° ({t['count']} shots vs {t['expected']:.1f} on the "
           f"smooth curve); chance of a bump that big anywhere = {t['p_value']:.3f}")
     print("   figure: shots_vs_moving_direction.png")
+    print("   figures: " + ", ".join(shotSpeedFigures(events)))
 
 
 if __name__ == "__main__":
